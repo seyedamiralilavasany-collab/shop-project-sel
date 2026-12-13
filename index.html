@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پروژه شاپ</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-bg: #e8f5e9;
+            --text-color: #333333;
+            --bg-color: #ffffff;
+            --border-color: #e0e0e0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+        header { width: 100%; background-color: var(--primary-color); color: white; text-align: center; padding: 2rem 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        header h1 { font-size: 2rem; font-weight: 800; letter-spacing: 1px; }
+        header p { font-size: 1rem; opacity: 0.9; margin-top: 0.5rem; }
+        .container { width: 100%; max-width: 900px; padding: 0 1rem 3rem 1rem; }
+        .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 1.5rem; }
+        .tab-btn { background-color: #f5f5f5; color: #555; border: 2px solid var(--border-color); padding: 0.6rem 1.2rem; border-radius: 50px; cursor: pointer; font-size: 0.95rem; font-weight: 600; transition: all 0.3s ease; font-family: 'Vazirmatn', sans-serif; }
+        .tab-btn:hover { background-color: var(--primary-bg); color: var(--primary-color); border-color: var(--primary-light); }
+        .tab-btn.active { background-color: var(--primary-color); color: white; border-color: var(--primary-color); box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3); transform: translateY(-2px); }
+        .tab-content { display: none; background-color: #ffffff; border: 2px solid var(--primary-bg); border-radius: 16px; padding: 2rem; box-shadow: 0 8px 20px rgba(0,0,0,0.05); animation: fadeIn 0.4s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .content-title { color: var(--primary-color); font-size: 1.4rem; font-weight: 800; margin-bottom: 1.5rem; border-bottom: 2px solid var(--primary-bg); padding-bottom: 0.5rem; display: inline-block; }
+        .info-group { margin-bottom: 1.5rem; background-color: #fafafa; padding: 1rem; border-radius: 8px; border-right: 4px solid var(--primary-light); }
+        .info-label { font-weight: 700; color: #444; margin-bottom: 0.3rem; font-size: 1.05rem; }
+        .info-value { color: #666; font-size: 1.05rem; line-height: 1.8; }
+        .info-value.highlight { color: var(--primary-color); font-weight: 700; font-size: 1.2rem; }
+        .members-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+        .members-list li { background-color: var(--primary-bg); color: var(--primary-color); padding: 0.8rem 1rem; border-radius: 8px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+        .members-list li::before { content: "👤"; font-size: 1.1rem; }
+        .maket-materials { margin-bottom: 2rem; }
+        .maket-image-container { text-align: center; margin-top: 1.5rem; }
+        .maket-image-container img { max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 6px 15px rgba(0,0,0,0.1); border: 4px solid var(--primary-bg); transition: transform 0.3s; }
+        .maket-image-container img:hover { transform: scale(1.02); }
+        .text-block { background-color: #fafafa; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color); line-height: 2; font-size: 1.05rem; color: #444; text-align: justify; }
+        @media (max-width: 600px) { .tab-btn { font-size: 0.85rem; padding: 0.5rem 0.9rem; } header h1 { font-size: 1.6rem; } .tab-content { padding: 1.2rem; } .content-title { font-size: 1.2rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>پروژه شاپ</h1>
+        <p>گروه آقای شهید - دبستان صالحین</p>
+    </header>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'tab1')">نام پروژه</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab2')">مشخصات گروه</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab3')">اعضای گروه</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab4')">ماکت</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab5')">منابع</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab6')">اهدایی</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab7')">تشکر</button>
+        </div>
+        <div id="tab1" class="tab-content active">
+            <h2 class="content-title">نام پروژه</h2>
+            <div class="info-group"><div class="info-value highlight">شاپ</div></div>
+        </div>
+        <div id="tab2" class="tab-content">
+            <h2 class="content-title">مشخصات گروه</h2>
+            <div class="info-group"><div class="info-label">نام گروه:</div><div class="info-value">آقای شهید</div></div>
+            <div class="info-group"><div class="info-label">مدرسه / آزمایشگاه:</div><div class="info-value">صالحین</div></div>
+            <div class="info-group"><div class="info-label">پایه / کلاس:</div><div class="info-value">ششم / ۲</div></div>
+        </div>
+        <div id="tab3" class="tab-content">
+            <h2 class="content-title">اعضای گروه</h2>
+            <ul class="members-list">
+                <li>سید علی صالحی</li>
+                <li>سید محمد طاها عبادی</li>
+                <li>سید امیر علی لواسانی</li>
+            </ul>
+        </div>
+        <div id="tab4" class="tab-content">
+            <h2 class="content-title">ماکت</h2>
+            <div class="maket-materials">
+                <div class="info-label">مواد و وسایل استفاده شده:</div>
+                <div class="info-value" style="margin-top: 0.5rem;">۲ عدد موتور آرمیچر، یونولیت فشرده، ۳ عدد قوطی اسمارتیز، سیم، پنل‌های خورشیدی، دو عدد پره، جا باتری و باتری</div>
+            </div>
+            <div class="maket-image-container">
+                <img src="makat.jpg" alt="تصویر ماکت پروژه شاپ" onerror="this.style.display='none'; document.getElementById('img-fallback').style.display='block';">
+                <p id="img-fallback" style="display:none; color: #d32f2f; background: #ffebee; padding: 1rem; border-radius: 8px;">عکس پیدا نشد. لطفاً عکس را با نام <b>makat.jpg</b> در کنار فایل HTML قرار دهید.</p>
+            </div>
+        </div>
+        <div id="tab5" class="tab-content">
+            <h2 class="content-title">منابع</h2>
+            <div class="info-group"><div class="info-label">فهرست منابع:</div><div class="info-value">استاد راهنما، در بعضی مواقع هوش مصنوعی (چت جی‌پی‌تی)</div></div>
+        </div>
+        <div id="tab6" class="tab-content">
+            <h2 class="content-title">اهدایی</h2>
+            <div class="info-label" style="margin-bottom: 0.5rem;">شرح اهدائی:</div>
+            <div class="text-block">به مظهر پاک شهید آیت‌الله العظمی سید علی حسینی خامنه‌ای و سید مجتبی حسینی خامنه‌ای (حفظ الله) و تمام شهدای انقلاب و امام زمان (عجل الله تعالی فرجه الشریف)</div>
+        </div>
+        <div id="tab7" class="tab-content">
+            <h2 class="content-title">تشکر و قدردانی</h2>
+            <div class="text-block">استاد راهنما، مدیر مدرسه، و تمام کسانی که در ساخت پروژه به ما کمک کردند</div>
+        </div>
+    </div>
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) { tabcontent[i].classList.remove("active"); }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) { tablinks[i].classList.remove("active"); }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
