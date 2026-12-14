@@ -8,7 +8,9 @@
     <link rel="icon" type="image/png" href="icon.png">
     <link rel="manifest" href="manifest.json">
     
+    <!-- فونت وزیرمتن -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    
     <style>
         :root {
             --primary-color: #2e7d32;
@@ -40,7 +42,7 @@
         .slider-wrapper {
             display: flex;
             transition: transform 0.5s ease-in-out;
-            height: 350px; /* ارتفاع اسلایدر در کامپیوتر */
+            height: 350px;
         }
         .slider-wrapper img {
             width: 100%;
@@ -113,7 +115,7 @@
             header h1 { font-size: 1.6rem; } 
             .tab-content { padding: 1.2rem; } 
             .content-title { font-size: 1.2rem; } 
-            .slider-wrapper { height: 200px; } /* ارتفاع اسلایدر در گوشی */
+            .slider-wrapper { height: 200px; }
         }
     </style>
 </head>
@@ -123,15 +125,13 @@
         <p>گروه آقای شهید - دبستان صالحین</p>
     </header>
 
-    <!-- بخش اسلایدر عکس‌ها -->
+    <!-- بخش اسلایدر عکس‌ها (۴ عکس) -->
     <div class="slider-container">
         <div class="slider-wrapper" id="sliderWrapper">
-            <!-- ۵ عکس پروژه -->
             <img src="slide1.jpg" alt="عکس پروژه ۱">
             <img src="slide2.jpg" alt="عکس پروژه ۲">
             <img src="slide3.jpg" alt="عکس پروژه ۳">
             <img src="slide4.jpg" alt="عکس پروژه ۴">
-            <img src="slide5.jpg" alt="عکس پروژه ۵">
         </div>
         <button class="slider-btn prev" onclick="moveSlide(-1)">&#10095;</button>
         <button class="slider-btn next" onclick="moveSlide(1)">&#10094;</button>
@@ -211,7 +211,7 @@
         const dotsContainer = document.getElementById('sliderDots');
         const totalSlides = slides.length;
 
-        // ساخت نقطه‌های پایین اسلایدر (خودکار بر اساس تعداد عکس‌ها)
+        // ساخت نقطه‌های پایین اسلایدر (خودکار برای ۴ عکس)
         for (let i = 0; i < totalSlides; i++) {
             const dot = document.createElement('span');
             dot.classList.add('dot');
@@ -243,7 +243,7 @@
         // تغییر خودکار هر ۳ ثانیه
         setInterval(() => { moveSlide(1); }, 3000);
         
-        // پشتیبانی از کشیدن انگشت در موبایل (Swipe)
+        // پشتیبانی از کشیدن انگشت در موبایل
         let startX = 0;
         wrapper.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
         wrapper.addEventListener('touchend', e => {
