@@ -29,7 +29,7 @@
         
         .container { width: 100%; max-width: 900px; padding: 2rem 1rem 3rem 1rem; }
 
-        /* --- استایل اسلایدر (Carousel) --- */
+        /* --- استایل اسلایدر (Carousel) مربعی --- */
         .slider-container {
             width: 100%;
             max-width: 900px;
@@ -38,16 +38,18 @@
             overflow: hidden;
             border-radius: 16px;
             box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            /* این خط باعث میشه قاب همیشه مربع (1:1) بمونه */
+            aspect-ratio: 1 / 1; 
         }
         .slider-wrapper {
             display: flex;
             transition: transform 0.5s ease-in-out;
-            height: 350px;
+            height: 100%;
         }
         .slider-wrapper img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: cover; /* عکس‌ها رو به صورت کامل توی قاب مربعی پر می‌کنه */
             flex-shrink: 0;
         }
         .slider-btn {
@@ -115,7 +117,6 @@
             header h1 { font-size: 1.6rem; } 
             .tab-content { padding: 1.2rem; } 
             .content-title { font-size: 1.2rem; } 
-            .slider-wrapper { height: 200px; }
         }
     </style>
 </head>
@@ -211,7 +212,6 @@
         const dotsContainer = document.getElementById('sliderDots');
         const totalSlides = slides.length;
 
-        // ساخت نقطه‌های پایین اسلایدر (خودکار برای ۴ عکس)
         for (let i = 0; i < totalSlides; i++) {
             const dot = document.createElement('span');
             dot.classList.add('dot');
@@ -240,10 +240,8 @@
             updateSlider();
         }
 
-        // تغییر خودکار هر ۳ ثانیه
         setInterval(() => { moveSlide(1); }, 3000);
         
-        // پشتیبانی از کشیدن انگشت در موبایل
         let startX = 0;
         wrapper.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
         wrapper.addEventListener('touchend', e => {
