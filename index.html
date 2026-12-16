@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>پروژه شاپ - شناور انرژی پاک</title>
-    <link rel="icon" type="image/png" href="icon-green-light.png">
+    <link rel="icon" type="image/png" href="icon.png">
     <link rel="manifest" href="manifest.json">
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <style>
         :root {
-            --grad-start: #4caf50;
-            --grad-end: #2e7d32;
+            --grad-start: #66bb6a;
+            --grad-end: #1b5e20;
             --primary-color: #2e7d32;
             --primary-light: #4caf50;
             --primary-bg: #e8f5e9;
@@ -30,36 +30,21 @@
             --border-color: #1f3d2b;
             --muted-color: #b0bec5;
         }
-        /* گرادینت‌های رنگ تم */
-        html.theme-green  { --grad-start: #66bb6a; --grad-end: #1b5e20; --primary-color: #2e7d32; --primary-light: #4caf50; }
-        html.theme-yellow { --grad-start: #ffe082; --grad-end: #f9a825; --primary-color: #f9a825; --primary-light: #ffe082; }
-        html.theme-blue   { --grad-start: #64b5f6; --grad-end: #1565c0; --primary-color: #1565c0; --primary-light: #64b5f6; }
-        html.theme-red    { --grad-start: #ef5350; --grad-end: #b71c1c; --primary-color: #b71c1c; --primary-light: #ef5350; }
+        body.theme-green  { --grad-start: #66bb6a; --grad-end: #1b5e20; --primary-color: #2e7d32; --primary-light: #4caf50; }
+        body.theme-yellow { --grad-start: #ffe082; --grad-end: #f9a825; --primary-color: #f9a825; --primary-light: #ffe082; }
+        body.theme-blue   { --grad-start: #64b5f6; --grad-end: #1565c0; --primary-color: #1565c0; --primary-light: #64b5f6; }
+        body.theme-red    { --grad-start: #ef5350; --grad-end: #b71c1c; --primary-color: #b71c1c; --primary-light: #ef5350; }
         
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
         html, body { background-color: var(--bg-color); color: var(--text-color); }
         body { line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; align-items: center; transition: background-color 0.25s, color 0.25s; }
         
-        /* هدر بزرگ‌تر برای جا دادن آیکون */
         header { width: 100%; background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); color: white; text-align: center; padding: 2.5rem 1rem 2rem 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.3); position: relative; transition: background 0.3s; }
         header h1 { font-size: 2rem; font-weight: 800; letter-spacing: 1px; }
         header p { font-size: 1rem; opacity: 0.9; margin-top: 0.5rem; }
         
-        /* آیکون گوشه راست بالا */
-        .corner-icon {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            width: 60px;
-            height: 60px;
-            object-fit: contain;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
-            transition: transform 0.3s;
-        }
-        .corner-icon:hover { transform: scale(1.08); }
-        
         .container { width: 100%; max-width: 900px; padding: 2rem 1rem 3rem 1rem; }
-       .slider-container { width: 100%; max-width: 900px; margin: 1.5rem auto 0 auto; position: relative; overflow: hidden; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.4); aspect-ratio: 1 / 1; }
+        .slider-container { width: 100%; max-width: 900px; margin: 1.5rem auto 0 auto; position: relative; overflow: hidden; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.4); aspect-ratio: 1 / 1; }
 .slider-wrapper { display: flex; transition: transform 0.5s ease-in-out; height: 100%; }
 .slider-wrapper img { width: 100%; height: 100%; object-fit: cover; flex-shrink: 0; }
 .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: white; border: none; cursor: pointer; padding: 15px 10px; font-size: 20px; border-radius: 8px; transition: background 0.3s; z-index: 10; }
@@ -77,31 +62,15 @@
 .icon-btn { background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); color: white; border: none; border-radius: 50%; width: 42px; height: 42px; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.3s, opacity 0.2s; position: relative; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
 .icon-btn:hover { transform: scale(1.05); opacity: 0.95; }
 
-/* انتخاب رنگ تم */
-.color-picker {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    background: var(--light-box-bg);
-    border: 1px solid var(--border-color);
-    padding: 0.3rem 0.7rem;
-    border-radius: 50px;
-}
-.color-dot {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    cursor: pointer;
-    border: 2px solid transparent;
-    transition: transform 0.2s, border-color 0.2s;
-}
+.color-picker { display: flex; gap: 8px; align-items: center; background: var(--light-box-bg); border: 1px solid var(--border-color); padding: 0.3rem 0.7rem; border-radius: 50px; }
+.color-dot { width: 24px; height: 24px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: transform 0.2s, border-color 0.2s; }
 .color-dot:hover { transform: scale(1.15); }
 .color-dot.active { border-color: var(--text-color); transform: scale(1.2); }
 .color-dot.green  { background: linear-gradient(135deg, #66bb6a, #1b5e20); }
 .color-dot.yellow { background: linear-gradient(135deg, #ffe082, #f9a825); }
 .color-dot.blue   { background: linear-gradient(135deg, #64b5f6, #1565c0); }
 .color-dot.red    { background: linear-gradient(135deg, #ef5350, #b71c1c); }
-        .share-wrapper { position: relative; }
+       .share-wrapper { position: relative; }
 .share-menu { position: absolute; top: 50px; left: 50%; transform: translateX(-50%); background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.3); min-width: 190px; overflow: hidden; display: none; flex-direction: column; z-index: 100; animation: fadeIn 0.2s ease-out; }
 .share-menu.open { display: flex; }
 .share-item { display: flex; align-items: center; gap: 10px; padding: 0.8rem 1rem; color: var(--text-color); text-decoration: none; font-size: 0.95rem; font-weight: 600; border-bottom: 1px solid var(--border-color); transition: background 0.2s; cursor: pointer; }
@@ -145,30 +114,28 @@
             .tab-content { padding: 1.2rem; }
             .content-title { font-size: 1.2rem; }
             .icon-btn { width: 38px; height: 38px; font-size: 1.05rem; }
-            .corner-icon { width: 45px; height: 45px; top: 10px; right: 10px; }
             .color-dot { width: 20px; height: 20px; }
         }
     </style>
 </head>
 <body class="theme-green">
     <header>
-        <img src="icon-green-light.png" alt="آیکون پروژه" class="corner-icon" id="cornerIcon">
         <h1>پروژه شاپ (شناور انرژی پاک)</h1>
         <p>گروه آقای شهید - دبستان صالحین</p>
     </header>
-    <div class="slider-container">
-    <div class="slider-wrapper" id="sliderWrapper">
-        <img src="slide1.jpg" alt="عکس پروژه ۱">
-        <img src="slide2.jpg" alt="عکس پروژه ۲">
-        <img src="slide3.jpg" alt="عکس پروژه ۳">
-        <img src="slide4.jpg" alt="عکس پروژه ۴">
-    </div>
-    <button class="slider-btn prev" onclick="moveSlide(-1)">&#10095;</button>
-    <button class="slider-btn next" onclick="moveSlide(1)">&#10094;</button>
-    <div class="slider-dots" id="sliderDots"></div>
-</div>
 
-<div class="top-bar">
+    <div class="slider-container">
+        <div class="slider-wrapper" id="sliderWrapper">
+            <img src="slide1.jpg" alt="عکس پروژه ۱">
+            <img src="slide2.jpg" alt="عکس پروژه ۲">
+            <img src="slide3.jpg" alt="عکس پروژه ۳">
+            <img src="slide4.jpg" alt="عکس پروژه ۴">
+        </div>
+        <button class="slider-btn prev" onclick="moveSlide(-1)">&#10095;</button>
+        <button class="slider-btn next" onclick="moveSlide(1)">&#10094;</button>
+        <div class="slider-dots" id="sliderDots"></div>
+    </div>
+    <div class="top-bar">
     <div class="visit-counter">
         <span>👁 بازدید:</span>
         <span class="num" id="visitCount">...</span>
@@ -205,60 +172,8 @@
         <p class="modal-caption">اسکن کنید تا وارد سایت شوید</p>
     </div>
 </div>
-    <div class="container">
-        <div class="tabs">
-            <button class="tab-btn active" onclick="openTab(event, 'tab1')">🏷️ نام پروژه</button>
-            <button class="tab-btn" onclick="openTab(event, 'tab2')">📋 مشخصات گروه</button>
-            <button class="tab-btn" onclick="openTab(event, 'tab3')">👥 اعضای گروه</button>
-            <button class="tab-btn" onclick="openTab(event, 'tab4')">🛠️ ماکت</button>
-            <button class="tab-btn" onclick="openTab(event, 'tab5')">📚 منابع</button>
-            <button class="tab-btn" onclick="openTab(event, 'tab6')">🎁 اهدایی</button>
-            <button class="tab-btn" onclick="openTab(event, 'tab7')">🙏 تشکر</button>
-        </div>
-        <div id="tab1" class="tab-content active">
-            <h2 class="content-title">🏷️ نام پروژه</h2>
-            <div class="info-group"><div class="info-value highlight">شاپ (شناور انرژی پاک)</div></div>
-        </div>
-        <div id="tab2" class="tab-content">
-            <h2 class="content-title">📋 مشخصات گروه</h2>
-            <div class="info-group"><div class="info-label">نام گروه:</div><div class="info-value">آقای شهید</div></div>
-            <div class="info-group"><div class="info-label">مدرسه / آزمایشگاه:</div><div class="info-value">صالحین</div></div>
-            <div class="info-group"><div class="info-label">پایه / کلاس:</div><div class="info-value">ششم / ۲</div></div>
-        </div>
-        <div id="tab3" class="tab-content">
-            <h2 class="content-title">👥 اعضای گروه</h2>
-            <ul class="members-list">
-                <li>سید علی صالحی</li>
-                <li>سید محمد طاها عبادی</li>
-                <li>سید امیر علی لواسانی</li>
-            </ul>
-        </div>
-        <div id="tab4" class="tab-content">
-            <h2 class="content-title">🛠️ ماکت</h2>
-            <div class="maket-materials">
-                <div class="info-label">مواد و وسایل استفاده شده:</div>
-                <div class="info-value" style="margin-top: 0.5rem;">۲ عدد موتور آرمیچر، یونولیت فشرده، ۳ عدد قوطی اسمارتیز، سیم، پنل‌های خورشیدی، دو عدد پره، کلید روشن و خاموش</div>
-            </div>
-            <div class="maket-image-container">
-                <img src="makat.jpg" alt="تصویر ماکت پروژه شاپ" onerror="this.style.display='none'; document.getElementById('img-fallback').style.display='block';">
-                <p id="img-fallback" style="display:none; color: #ff5252; background: #2b0d0d; padding: 1rem; border-radius: 8px;">عکس پیدا نشد. لطفاً عکس را با نام <b>makat.jpg</b> در کنار فایل HTML قرار دهید.</p>
-            </div>
-        </div>
-        <div id="tab5" class="tab-content">
-            <h2 class="content-title">📚 منابع</h2>
-            <div class="info-group"><div class="info-label">فهرست منابع:</div><div class="info-value">استاد راهنما آقای میرحسینی و در بعضی مواقع chat GPT و همینطور deepseek</div></div>
-        </div>
-        <div id="tab6" class="tab-content">
-            <h2 class="content-title">🎁 اهدایی</h2>
-            <div class="info-label" style="margin-bottom: 0.5rem;">شرح اهدائی:</div>
-            <div class="text-block">تقدیم به محضر آقا امام زمان عج الله و روح پاک شهید سید علی حسینی خامنه‌ای و شهدای انقلاب اسلامی و حضور محترم رهبر عزیز سید مجتبی حسینی خامنه‌ای حفظه الله</div>
-        </div>
-        <div id="tab7" class="tab-content">
-            <h2 class="content-title">🙏 تشکر و قدردانی</h2>
-            <div class="text-block">با تشکر از استاد راهنما آقای میرمنتظرم! 👇
 
-**منتظر تیکه ۶ هستم.** 🟢
-                <div class="container">
+<div class="container">
     <div class="tabs">
         <button class="tab-btn active" onclick="openTab(event, 'tab1')">🏷️ نام پروژه</button>
         <button class="tab-btn" onclick="openTab(event, 'tab2')">📋 مشخصات گروه</button>
@@ -310,8 +225,8 @@
         <h2 class="content-title">🙏 تشکر و قدردانی</h2>
         <div class="text-block">با تشکر از استاد راهنما آقای میرحسینی و مدیر مدرسه آقای کاظمی و تمام کسانی که در ساختن این پروژه به ما کمک دادند</div>
     </div>
-                </div>
-                    <script>
+</div>
+    <script>
         // --- تب‌ها ---
         function openTab(evt, tabName) {
             var i, tabcontent, tablinks;
@@ -360,23 +275,15 @@
             else if (endX - startX > 50) moveSlide(-1);
         });
 
-        // --- تم شب/روز و آیکون گوشه ---
+        // --- تم شب/روز ---
         const themeToggle = document.getElementById('themeToggle');
         const root = document.documentElement;
         const bodyEl = document.body;
-        const cornerIcon = document.getElementById('cornerIcon');
-        let currentColor = 'green';
-
-        function updateCornerIcon() {
-            const isDark = root.classList.contains('dark-mode');
-            cornerIcon.src = `icon-${currentColor}-${isDark ? 'dark' : 'light'}.png`;
-        }
 
         function applyTheme(isDark) {
             root.classList.toggle('dark-mode', isDark);
             themeToggle.textContent = isDark ? '☀️' : '🌙';
             try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch(e) {}
-            updateCornerIcon();
         }
 
         let savedTheme = null;
@@ -390,12 +297,10 @@
         // --- رنگ تم ---
         const colorDots = document.querySelectorAll('.color-dot');
         function applyColor(color) {
-            currentColor = color;
             bodyEl.classList.remove('theme-green', 'theme-yellow', 'theme-blue', 'theme-red');
             bodyEl.classList.add('theme-' + color);
             colorDots.forEach(d => d.classList.toggle('active', d.dataset.color === color));
             try { localStorage.setItem('colorTheme', color); } catch(e) {}
-            updateCornerIcon();
         }
 
         colorDots.forEach(dot => {
@@ -484,4 +389,4 @@
         }
     </script>
 </body>
-            </html>
+</html>
