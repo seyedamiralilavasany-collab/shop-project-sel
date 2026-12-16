@@ -78,7 +78,7 @@
         }
         .dot.active { background: var(--primary-color); transform: scale(1.2); }
 
-        /* --- نوار بازدید + دکمه‌های تم و اشتراک --- */
+        /* --- نوار بازدید + دکمه‌ها --- */
         .top-bar {
             width: 100%; max-width: 900px;
             margin: 1rem auto;
@@ -117,7 +117,7 @@
         }
         .icon-btn:hover { background: var(--primary-light); transform: scale(1.05); }
 
-        /* --- منوی اشتراک‌گذاری --- */
+        /* --- منوی اشتراک --- */
         .share-wrapper { position: relative; }
         .share-menu {
             position: absolute;
@@ -241,7 +241,7 @@
         <div class="slider-dots" id="sliderDots"></div>
     </div>
 
-    <!-- نوار بالا: بازدید + دکمه‌های ماه و اشتراک -->
+    <!-- نوار بازدید + دکمه‌ها -->
     <div class="top-bar">
         <div class="visit-counter">
             <span>👁 بازدید:</span>
@@ -408,4 +408,4 @@
         
         shareToggle.addEventListener('click', (e) => {
             e.stopPropagation();
-    
+            shareMenu.classList.toggle('ope
